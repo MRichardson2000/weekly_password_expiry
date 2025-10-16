@@ -1,0 +1,3 @@
+Get-ADUser -filter {Enabled -eq $True -and PasswordNeverExpires -eq $False} -Properties "DisplayName", "msDS-UserPasswordExpiryTimeComputed" |
+Select-Object -Property "Displayname",@{Name="ExpiryDate";Expression={[datetime]::FromFileTime($_."msDS-UserPasswordExpiryTimeComputed")}} | 
+Export-CSV "K:/IT/Restricted/Ecology Network/devops_automation_mr/password_expiry/password_report.csv" -NoTypeInformation
