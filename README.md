@@ -3,7 +3,7 @@ This tool runs a powershell script (as admin) via task scheduler to update the s
 main.py file which sends the email to the helpdesk with the attachment of expired passwords. they need to run 5 minutes apart from
 each other. 
 
--- THIS IS ON EBSFS005 (PRTG Server) --
+-- THIS IS CURRENTLY ON MY LAPTOP. IT WILL NOT WORK ON A VM --
 
 📦 Features
 - The Ps1 file runs first to update the spreadsheet (runs weekly on Mondays at 9am)

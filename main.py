@@ -4,7 +4,7 @@ import win32com.client as win32
 def send_pw_expiry_email():
     outlook = win32.Dispatch("outlook.application")
     mail = outlook.CreateItem(0)
-    mail.To = "marcus.richardson@ecology.co.uk"
+    mail.To = "helpdesk@ecology.co.uk"
     mail.Subject = "Password Expiry Report"
     mail.Body = """
     Good morning!
@@ -32,7 +32,7 @@ def send_pw_expiry_email():
     Many thanks
 
     """
-    attachment = "K:/IT/Restricted/Ecology Network/devops_automation_mr/password_expiry/password_report.csv"
+    attachment = "C:/Utilities/Python/password_expiry/password_report.csv"
     mail.Attachments.Add(attachment)
     mail.Send()
 

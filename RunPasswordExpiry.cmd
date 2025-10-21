@@ -1,2 +1,2 @@
 @echo off
-powershell.exe -ExecutionPolicy Bypass -NoProfile -WindowStyle Hidden -File "K:/IT/Restricted/Ecology Network/devops_automation_mr/password_expiry/password_report.csv/passwordexpiry.ps1"
+powershell.exe -ExecutionPolicy Bypass -NoProfile -WindowStyle Hidden -File "C:/Utilities/Python/password_expiry/passwordexpiry.ps1"
