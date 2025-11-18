@@ -4,7 +4,7 @@ import win32com.client as win32
 def send_pw_expiry_email():
     outlook = win32.Dispatch("outlook.application")
     mail = outlook.CreateItem(0)
-    mail.To = "helpdesk@ecology.co.uk"
+    mail.To = "EmailAddressHere"
     mail.Subject = "Password Expiry Report"
     mail.Body = """
     Good morning!
@@ -27,7 +27,7 @@ def send_pw_expiry_email():
                     2. Press control-alt-delete on the keyboard and then click change password. Now create a new password.
                     3. Once you have changed your password you just need to lock your screen by pressing the windows key and L. You then need to sign into your laptop with your new password. This will synchronise your new password with your laptop. 
     
-    If anyone has any issues or needs assistance, please raise a ticket or call the helpdesk on 01535 282 386.
+    If anyone has any issues or needs assistance, please raise a ticket or call the helpdesk on -PhoneNumberHere.
 
     Many thanks
 

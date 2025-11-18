@@ -5,6 +5,7 @@ build/
 dist/
 wheels/
 *.egg-info
+*.ruff_cache
 
 # Virtual environments
 .venv
@@ -12,5 +13,3 @@ wheels/
 # csv files
 *.csv
 
-# bat files
-*.bat

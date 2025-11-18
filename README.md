@@ -43,7 +43,7 @@ This will:
 
 ✉️ Email Setup
 The script uses win32com.client to send emails via Outlook. The recipient is currently set to:
-mail.To = "helpdesk@ecology.co.uk"
+mail.To = ""
 
 
 You can change this to any valid email address or distribution list.
