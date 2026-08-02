@@ -1,4 +1,29 @@
 import win32com.client as win32
+from datetime import datetime, timedelta
+from pathlib import Path
+import pandas as pd
+
+
+PASSWORD_EXPIRY_REPORT = (Path(__file__).parent / "password_report.csv").resolve()
+CLEANED_PASSWORD_REPORT = (
+    Path(__file__).parent / "cleaned_password_report.csv"
+).resolve()
+
+
+def clean_csv(
+    csv_input_file: Path = PASSWORD_EXPIRY_REPORT,
+    csv_output_file: Path = CLEANED_PASSWORD_REPORT,
+) -> None:
+    exclusions = []
+    df = pd.read_csv(csv_input_file)
+    df = df[df["Displayname"].notna() & ~df["Displayname"].isin(exclusions)]
+    df["ExpiryDate"] = pd.to_datetime(df["ExpiryDate"], dayfirst=True)
+    today = datetime.today()
+    ten_days = today + timedelta(days=10)
+    df = df[(df["ExpiryDate"] >= today) & (df["ExpiryDate"] <= ten_days)]
+    df = df.sort_values("ExpiryDate")
+    df["ExpiryDate"] = df["ExpiryDate"].dt.strftime("%d-%m-%Y")
+    df.to_csv(csv_output_file, index=False)
 
 
 def send_pw_expiry_email():
@@ -32,9 +57,14 @@ def send_pw_expiry_email():
     Many thanks
 
     """
-    attachment = "C:/Utilities/Python/password_expiry/password_report.csv"
-    mail.Attachments.Add(attachment)
+    mail.Attachments.Add(str(CLEANED_PASSWORD_REPORT))
     mail.Send()
 
 
-send_pw_expiry_email()
+def main() -> None:
+    clean_csv()
+    send_pw_expiry_email()
+
+
+if __name__ == "__main__":
+    main()
